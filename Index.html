@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Camionneur GPS Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#0d2039;border-bottom:1px solid #244365}
+.logo{font-size:22px;font-weight:800;color:#42a5ff}
+header p{color:#9db5d0;font-size:12px;margin-bottom:0}
+main{padding:18px;max-width:650px;margin:auto;padding-bottom:90px}
+h2{font-size:20px}
+.card{background:#102642;border:1px solid #244365;border-radius:15px;padding:17px;margin:14px 0}
+.hero{background:linear-gradient(135deg,#123e70,#0878d1);padding:22px;border-radius:18px}
+.hero h2{font-size:24px;margin:5px 0}
+button{background:#1689ed;color:white;border:0;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:13px;margin:7px 0 13px;background:#071a30;color:white;border:1px solid #345474;border-radius:9px}
+label{font-size:13px;color:#b9cee3}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.menu button{background:#153453;text-align:left;padding:18px 12px;min-height:85px}
+.menu button span{display:block;font-size:23px;margin-bottom:8px}
+.page{display:none}
+.page.active{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d2039;display:flex;justify-content:space-around;padding:12px 2px;border-top:1px solid #244365}
+nav button{background:none;padding:8px 5px;font-size:11px}
+nav button.active{color:#42a5ff}
+.muted{color:#9db5d0;font-size:13px}
+.result{color:#55bdff;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🚛 CAMIONNEUR GPS PRO</div>
+<p>La route, pensée pour les camionneurs.</p>
+</header>
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<p>BIENVENUE SUR TON GPS</p>
+<h2>Prêt à prendre la route ?</h2>
+<p>Ton compagnon de route en Amérique du Nord.</p>
+<button onclick="showPage('navigation')">Ouvrir la navigation →</button>
+</div>
+<h2>Mon espace</h2>
+<div class="menu">
+<button onclick="showPage('navigation')"><span>🗺️</span>Navigation GPS</button>
+<button onclick="showPage('truck')"><span>🚛</span>Mon camion</button>
+<button onclick="showPage('trip')"><span>📍</span>Planifier un voyage</button>
+<button onclick="showPage('hours')"><span>⏱️</span>Heures de conduite</button>
+<button onclick="showPage('services')"><span>⛽</span>Services routiers</button>
+<button onclick="showPage('premium')"><span>⭐</span>Premium</button>
+</div>
+<div class="card">
+<h3>Ton GPS, ton camion, ta route.</h3>
+<p class="muted">Version de développement 0.1 — Camionneur GPS Pro</p>
+</div>
+</section>
+
+<section id="navigation" class="page">
+<h2>🗺️ Navigation GPS</h2>
+<div class="card">
+<p>Notre module de navigation sera intégré ici.</p>
+<p class="muted">La carte et les itinéraires adaptés aux dimensions du camion seront ajoutés dans les prochaines étapes.</p>
+</div>
+</section>
+
+<section id="truck" class="page">
+<h2>🚛 Profil de mon camion</h2>
+<div class="card">
+<label>Type de véhicule</label>
+<select id="type">
+<option>Tracteur avec remorque</option>
+<option>Camion porteur</option>
+<option>Camion-citerne</option>
+<option>Camion avec remorque</option>
+<option>Camion-benne</option>
+<option>Autre</option>
+</select>
+<label>Hauteur (mètres)</label>
+<input id="height" type="number" step=".01" placeholder="Ex. 4.15">
+<label>Largeur (mètres)</label>
+<input id="width" type="number" step=".01" placeholder="Ex. 2.60">
+<label>Longueur totale (mètres)</label>
+<input id="length" type="number" step=".01" placeholder="Ex. 23">
+<label>Poids total (kg)</label>
+<input id="weight" type="number" placeholder="Ex. 40000">
+<label>Nombre d'essieux</label>
+<input id="axles" type="number" placeholder="Ex. 5">
+<button onclick="saveTruck()">Enregistrer mon camion</button>
+<p id="truckResult" class="result"></p>
+</div>
+</section>
+
+<section id="trip" class="page">
+<h2>📍 Planificateur de voyage</h2>
+<div class="card">
+<label>Départ</label>
+<input id="origin" placeholder="Ex. Saint-Georges, Québec">
+<label>Destination</label>
+<input id="destination" placeholder="Ex. Montréal, Québec">
+<button onclick="planTrip()">Préparer mon voyage</button>
+<p id="tripResult" class="result"></p>
+<p class="muted">Ce formulaire ne calcule pas encore un itinéraire routier.</p>
+</div>
+</section>
+
+<section id="hours" class="page">
+<h2>⏱️ Heures de conduite et repos</h2>
+<div class="card">
+<label>Heures conduites aujourd'hui</label>
+<input id="driven" type="number" step=".25" placeholder="Ex. 5">
+<label>Heures de repos enregistrées</label>
+<input id="rest" type="number" step=".25" placeholder="Ex. 2">
+<button onclick="saveHours()">Enregistrer</button>
+<p id="hoursResult" class="result"></p>
+<p class="muted">Suivi personnel seulement. Ce compteur ne vérifie pas la conformité aux règlements et ne remplace pas un ELD.</p>
+</div>
+</section>
+
+<section id="services" class="page">
+<h2>⛽ Services routiers</h2>
+<div class="card">
+<h3>Services pour camionneurs</h3>
+<p class="muted">Stations diesel, stationnements, haltes routières, douches et restaurants seront intégrés ici.</p>
+</div>
+</section>
+
+<section id="premium" class="page">
+<h2>⭐ GPS Pro Premium</h2>
+<div class="hero">
+<h2>27,99 $ / mois</h2>
+<p>Le compagnon de route complet.</p>
+</div>
+<div class="card">
+<p>✓ Navigation poids lourds avancée</p>
+<p>✓ Profils de camions multiples</p>
+<p>✓ Cartes hors ligne</p>
+<p>✓ Alertes routières et météo</p>
+<p>✓ Planification des pauses</p>
+<p>✓ Heures de conduite et repos</p>
+<p>✓ Calcul carburant et péages</p>
+<p>✓ Assistant vocal</p>
+<p class="muted">Abonnement non activé dans cette version de développement.</p>
+</div>
+</section>
+</main>
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠<br>Accueil</button>
+<button onclick="showPage('navigation',this)">🗺️<br>GPS</button>
+<button onclick="showPage('truck',this)">🚛<br>Camion</button>
+<button onclick="showPage('trip',this)">📍<br>Voyage</button>
+<button onclick="showPage('premium',this)">⭐<br>Premium</button>
+</nav>
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+function saveTruck(){
+const data={type:type.value,height:height.value,width:width.value,length:length.value,weight:weight.value,axles:axles.value};
+localStorage.setItem('truckProfile',JSON.stringify(data));
+truckResult.textContent='✓ Profil enregistré sur cet appareil.';
+}
+function planTrip(){
+if(!origin.value||!destination.value){tripResult.textContent='Entre un départ et une destination.';return;}
+tripResult.textContent='Voyage préparé : '+origin.value+' → '+destination.value;
+}
+function saveHours(){
+const d=Number(driven.value),r=Number(rest.value);
+if(driven.value===''||rest.value===''){hoursResult.textContent='Entre tes deux valeurs.';return;}
+hoursResult.textContent='Données enregistrées : '+d+' h de conduite et '+r+' h de repos.';
+localStorage.setItem('drivingHours',JSON.stringify({driven:d,rest:r}));
+}
+</script>
+</body>
+</html>
